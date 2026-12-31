@@ -230,11 +230,6 @@ class SettingsActivity : AppCompatActivity() {
                 // Apply locales
                 applyAppLanguage(langTag)
 
-                // Recreate on next loop tick (lets preference UI finish closing cleanly)
-                Handler(Looper.getMainLooper()).post {
-                    requireActivity().recreate()
-                }
-
                 true // let ListPreference do the magic
             }
 
@@ -269,7 +264,6 @@ class SettingsActivity : AppCompatActivity() {
                 LocaleListCompat.forLanguageTags(tag) // e.g. "de"
             }
             AppCompatDelegate.setApplicationLocales(locales)
-            //requireActivity().recreate() // to make sure they update
         }
     }
 }
